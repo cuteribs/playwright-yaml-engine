@@ -1,0 +1,17 @@
+tests:
+- name: Test login
+  steps:
+  - action: goto
+    url: https://jsfiddle.net/user/login/
+  - action: fill
+    selector: 'form#session-form input#id_username'
+    value: 'test@email.com'
+  - action: fill
+    selector: 'form#session-form input#id_password'
+    value: 'pass and word'
+  - action: click
+    selector: 'form#session-form input[type="submit"]'
+  - action: expect
+    selector: '#sidebar-user em'
+    type: text
+    value: 'my name'
